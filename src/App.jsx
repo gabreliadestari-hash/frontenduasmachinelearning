@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import './App.css'
 
-const API_URL = 'http://localhost:8000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 function App() {
     const [messages, setMessages] = useState([])
@@ -42,6 +42,7 @@ function App() {
             }
             setMessages(prev => [...prev, botMessage])
         } catch (error) {
+            console.error('Error sending message:', error)
             setMessages(prev => [...prev, { type: 'bot', text: 'Maaf, terjadi kesalahan koneksi. Silakan coba lagi.', time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) }])
         }
         setIsLoading(false)
